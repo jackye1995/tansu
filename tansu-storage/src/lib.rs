@@ -195,6 +195,9 @@ use uuid::Uuid;
 #[cfg(feature = "dynostore")]
 mod dynostore;
 
+#[cfg(feature = "lance")]
+pub mod lance;
+
 mod null;
 
 #[cfg(feature = "postgres")]
@@ -236,6 +239,8 @@ pub enum Error {
     Api(ErrorCode),
 
     ChronoParse(#[from] chrono::ParseError),
+
+    Conversion(String),
 
     #[cfg(any(feature = "postgres", feature = "libsql"))]
     DeadPoolBuild(#[from] deadpool::managed::BuildError),

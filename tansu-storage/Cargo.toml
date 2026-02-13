@@ -12,6 +12,7 @@ version.workspace = true
 
 [features]
 dynostore = ["dep:object_store"]
+lance = ["dep:lance", "dep:lance-io", "dep:arrow-array", "dep:arrow-schema", "dep:arrow-buffer", "dep:object_store"]
 libsql = ["dep:libsql", "dep:deadpool"]
 postgres = ["dep:tokio-postgres", "dep:deadpool", "dep:deadpool-postgres", "dep:tokio-postgres-rustls"]
 slatedb = ["dep:object_store", "dep:postcard", "dep:slatedb"]
@@ -22,6 +23,9 @@ turso = ["dep:turso"]
 workspace = true
 
 [dependencies]
+arrow-array = { workspace = true, optional = true }
+arrow-buffer = { workspace = true, optional = true }
+arrow-schema = { workspace = true, optional = true }
 async-trait.workspace = true
 bytes.workspace = true
 cached.workspace = true
@@ -32,6 +36,8 @@ futures-core.workspace = true
 futures-util.workspace = true
 futures.workspace = true
 glob.workspace = true
+lance = { path = "../../lance-tansu/rust/lance", optional = true }
+lance-io = { path = "../../lance-tansu/rust/lance-io", optional = true }
 libsql = { workspace = true, optional = true }
 object_store = { workspace = true, optional = true }
 opentelemetry-semantic-conventions.workspace = true
